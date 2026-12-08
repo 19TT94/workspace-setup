@@ -436,8 +436,9 @@ if glob('~/.vim/autoload/plug.vim') != ''
     endfunction
 
     function! s:FindFiles() abort
+        let l:root = s:AgentRoot()
         call fzf#run(fzf#wrap({
-        \   'source': 'rg --files --hidden -g "!.git"',
+        \   'source': 'rg --files --hidden -g "!.git" ' . shellescape(l:root),
         \   'sink*': function('s:PickFiles'),
         \   'options': ['--multi', '--preview', s:bat . '{}'] + s:pick_header,
         \ }))

@@ -39,6 +39,7 @@ In the shell a "tab" is a WezTerm/tmux tab; inside an editor it is an editor tab
 | `Tn` / `Tp` / `T1` … `T9` | next / previous / jump to editor tab (vim + nvim) |
 | `gt` / `gT` / `2gt` | built-in editor tab keys (same as `Tn` / `Tp` / `T2`) |
 | `:tabedit {file}` | open a file in a new editor tab |
+| `:tabmove N` / `+1` / `-1` | reorder the current editor tab (0-indexed; no arg moves it to the end) |
 
 ## Shell aliases
 
@@ -99,7 +100,7 @@ Git branch Tab-completion is enabled (`git switch <Tab>`, `git checkout <Tab>`, 
 | `Ctrl+Space` / `Tab` / `Shift-Tab` | completion: open / next / previous (or indent / unindent) |
 | `Ctrl+K` (insert mode) | signature help |
 | `Space gs` / `Space gm` | all git hunks (quickfix) / pick from modified files, then `Space hd` to diff one |
-| right scrollbar | map of git changes, diagnostics and search matches |
+| right scrollbar | map of git changes, diagnostics, search and cursor; click a sign to jump to it, drag the bar to scroll |
 | `:Lazy` / `:Mason` | manage plugins / language servers and formatters |
 
 ## Tools to integrate

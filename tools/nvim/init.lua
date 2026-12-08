@@ -4,7 +4,6 @@
 vim.g.mapleader = " "
 
 vim.opt.number = true
-vim.opt.relativenumber = true
 vim.opt.mouse = "a"
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
@@ -771,23 +770,20 @@ require("lazy").setup({
   },
 
   {
-    "lewis6991/satellite.nvim",
+    -- Replaces satellite.nvim: satellite draws its bar as a floating window,
+    -- so clicks pass through to the buffer below (selecting text) instead of
+    -- scrolling. nvim-scrollview handles mouse clicks/drags itself, and its
+    -- (unofficial but first-party) contrib/gitsigns module makes hunk signs
+    -- clickable-to-jump, which satellite never supported either.
+    "dstein64/nvim-scrollview",
     event = "BufReadPost",
     dependencies = { "lewis6991/gitsigns.nvim" },
     config = function()
-      require("satellite").setup({
-        width = 2,
-        handlers = {
-          cursor = { enable = true },
-          search = { enable = true },
-          diagnostic = { enable = true },
-          gitsigns = {
-            enable = true,
-            signs = { add = "│", change = "│", delete = "-" },
-          },
-          marks = { enable = false },
-        },
+      require("scrollview").setup({
+        signs_on_startup = { "cursor", "search", "diagnostics", "gitsigns" },
       })
+      -- Must run after gitsigns.setup() (already called in its own plugin block above).
+      require("scrollview.contrib.gitsigns").setup()
     end,
   },
 
@@ -823,7 +819,13 @@ require("lazy").setup({
       -- files like `fzf-open`, <Space>/ searches text like `rfind`.
       {
         "<C-p>",
-        function() require("telescope.builtin").find_files({ hidden = true, attach_mappings = open_in_tab_or_here }) end,
+        function()
+          require("telescope.builtin").find_files({
+            hidden = true,
+            cwd = agent_root(),
+            attach_mappings = open_in_tab_or_here,
+          })
+        end,
         desc = "Find file",
       },
       {

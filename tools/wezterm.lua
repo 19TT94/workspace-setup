@@ -77,8 +77,11 @@ config.colors = {
 config.leader = { key = 'b', mods = 'CTRL', timeout_milliseconds = 1000 }
 
 config.keys = {
-    -- Cmd+P: send Ctrl+P (triggers the zsh/bash fuzzy file finder)
-    { key = 'P', mods = 'CMD', action = wezterm.action.SendKey { key = 'P', mods = 'CTRL' } },
+    -- Cmd+P: send Ctrl+P (triggers the zsh/bash fuzzy file finder).
+    -- Lowercase 'p' matters: WezTerm treats an uppercase key letter as
+    -- requiring physical Shift too, so 'P' here would silently only fire
+    -- on Cmd+Shift+P, leaving plain Cmd+P unbound.
+    { key = 'p', mods = 'CMD', action = wezterm.action.SendKey { key = 'p', mods = 'CTRL' } },
     -- Cmd+/: toggle comment in nvim (sends Ctrl+_ which terminals use for Ctrl+/)
     { key = '/', mods = 'CMD', action = wezterm.action.SendKey { key = '_', mods = 'CTRL' } },
 

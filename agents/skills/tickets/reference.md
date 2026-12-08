@@ -1,12 +1,12 @@
-# Feature planning reference
+# Ticket reference
 
-Templates for **full draft** / copy-paste into Jira (or similar). Concise mode by default ([SKILL.md](SKILL.md)).
+Templates for **full draft** / copy-paste into Jira (or similar). Output rules are in [SKILL.md](SKILL.md).
 
 ## Configure these defaults
 
 Trackers differ by project. Before using these values, check the current repo for its own: tracker links or ticket keys in the README, CONTRIBUTING, PR template, or recent PR titles and branch names. If the repo gives no answer, ask once. The values below are fallbacks only.
 
-To change the fallbacks, edit this file after install (it lands in your agent’s `skills/feature-planning/` directory).
+To change the fallbacks, edit this file after install (it lands in your agent’s `skills/tickets/` directory).
 
 | Setting | Value | Notes |
 | ------- | ----- | ----- |
@@ -232,7 +232,7 @@ Ask the user or leave unset. Prefer project conventions when known.
 This global skill has no product-specific path table. When paths matter:
 
 - Infer from the repo layout, README, and recent changes
-- Prefer a **project-local** feature-planning `reference.md` override for large codebases
+- Prefer a **project-local** tickets `reference.md` override for large codebases
 
 ## PR linkage
 

@@ -34,8 +34,8 @@ Draft the title and body from that template. Checklist notes (tests, lint, revie
 between title, link, checkbox group, change bullets, Root Cause, and Testing.
 Include every checkbox from the template. Check only what this PR did.
 Keep Testing boxes from the chosen template (extend only if the project’s
-template already defines more). When test scenarios were approved for this
-work, list them under the boxes as plain `-` lines, one scenario each.
+template already defines more). When tests were approved for this
+work, list them under the boxes as plain `-` lines, one test each.
 
 ### CLI
 
@@ -132,10 +132,10 @@ View [PROJ-XXX](link_to_ticket)
 
 ## Pre-PR checklist
 
-1. **Scope** — `git status` / `git diff --stat` against the PR base. Note packages or areas touched.
+1. **Scope** — `git status` / `git diff --stat` against the PR base. Note packages or areas touched. Then run `git grep --untracked -nE '@@/?NARRATE\[N[0-9]+\]'`: if any marker remains, **stop** and ask for the `narrate` cleanup first.
 2. **Checks** — run the project’s usual pre-merge commands for those areas (from README, `package.json` scripts, Makefile, etc.). Prefer targeted tests over full suites when the project documents that pattern.
-3. **Tests** — if test scenarios were approved for this work, confirm each one has a test and that it passes. Flag any scenario without a test above the payload; do not drop it silently.
-4. **Review** — run the `code-review` skill (Claude: the built-in `/code-review`); both apply the project's `.cursor/review/` guides. Fix clear issues before drafting the PR body.
+3. **Tests** — if tests were approved for this work, confirm each one exists and passes. Flag any missing one above the payload; do not drop it silently.
+4. **Review** — if the code was already reviewed and hasn't changed since, don't review it again. Otherwise review it as `~/.config/agent-templates/REVIEW.md` describes before drafting the PR body.
 5. **Migrations / data** — if the change includes schema or irreversible steps, note upgrade/downgrade or rollback in the PR body.
 
 ## Open PR

@@ -1,19 +1,32 @@
 ---
 name: workspace-setup
-description: Keep this machine in step with the workspace-setup repo. Use when the user wants to share a config change they made locally (a shell function, alias, dotfile tweak, agent rule or skill) as a pull request, sync this machine with changes merged since it was last synced, notice a tool or config from another machine is missing here, or rerun part of the installer.
+description: Keep this machine in step with the workspace-setup repo. Use when the user complains about how their agents or config behave and wants it fixed, wants to share a config change they made locally (a shell function, alias, dotfile tweak, agent rule or skill) as a pull request, sync this machine with changes merged since it was last synced, notice a tool or config from another machine is missing here, or rerun part of the installer.
 ---
 
 # Workspace Setup
 
 This machine was set up from `19tt94/workspace-setup`. The repo's `agents/` and `tools/` seeds are what every machine installs; this skill moves changes between them and this machine in both directions.
 
+The repo is public: strip project and client details (names, paths, URLs, code) from anything that goes into it, including issues, branches, and PR text.
+
 ## The clone
 
-Both modes work from one clone at `~/.config/workspace-setup/repo`.
+Every mode works from one clone at `~/.config/workspace-setup/repo`.
 
 1. Check GitHub access: `gh auth status`, then `gh repo view 19tt94/workspace-setup`. If either fails, stop and tell the user. On a work machine, `gh` must be signed in to an account that can push to this repo.
 2. If the clone is missing, run `gh repo clone 19tt94/workspace-setup ~/.config/workspace-setup/repo`, then `npm install` inside it. Use a full clone, not a shallow one: sync needs history back to this machine's last sync.
 3. Otherwise run `git -C ~/.config/workspace-setup/repo pull --ff-only` on its default branch. If it has local changes or isn't on the default branch, ask before touching it.
+
+## Fix a complaint
+
+Use when the user complains about how an agent or a config behaves (for example "it keeps asking me two questions at once").
+
+1. Prepare the clone (above) and find the rule, skill, or seed behind it.
+2. Propose the new wording and get approval before changing anything.
+3. Update the installed copies for all three tools (Claude, Codex, Cursor), merging so local edits stay.
+4. Make the same change in the clone's seeds on a branch, then hand off to `pr-prepare`.
+
+If the fix isn't obvious, draft a spike issue for the repo instead, and create it only after the user approves the text.
 
 ## Share a change
 

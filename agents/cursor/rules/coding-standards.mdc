@@ -1,5 +1,5 @@
 ---
-description: Core coding standards, test-first workflow, and type safety for all projects
+description: Core coding standards, specs, test-first workflow, building, and type safety for all projects
 alwaysApply: true
 ---
 
@@ -11,14 +11,33 @@ alwaysApply: true
 - Write self-documenting code; add comments only for non-obvious logic
 - Run relevant tests or syntax checks when available
 
+## Specs
+
+- Save specs to `~/.config/specs/<project>/<feature>.md`, outside every repo. About a page: goal, decisions, acceptance criteria, out of scope.
+- Publish a spec to the project (an issue or a repo file, following its convention) only with approval. The project copy is then official: link to it from the local one, and check it before building.
+- If the build shows the spec is wrong, stop, say what no longer matches, and update it only after the user agrees.
+
 ## Tests first
 
-Use TDD when the work warrants it (new behavior, bug fixes, logic changes; not docs, config, or trivial edits):
+Use TDD when the work warrants it (new behavior, bug fixes, logic changes; not docs, config, or trivial edits). Before building:
 
-1. Draft the test scenarios in plain language (one line each, or given/when/then), then present them **one at a time** for approval, numbered ("Scenario 2 of 5"). Use your question tool when you have one (approve, approve and build now, discuss or refine, drop); otherwise ask in plain text. On "discuss or refine", answer the user's questions or rework the scenario with them, then present the revised version under the same number before moving on. A skipped or empty answer is not approval: ask again.
-2. Build when the user says to ("build now", "build the approved ones", "build the last 3"): write those tests, confirm they fail, implement until they pass, then return to the next scenario. After the last scenario, build any approved ones still waiting.
-3. Track approved scenarios as a checklist (your task list, when you have one) and check each off when its test passes.
-4. When the work is done, offer the `quizme` skill so the user can check their understanding before review.
+1. Name in one line the boundary the tests go through (e.g. the HTTP route, the CLI command, the component).
+2. Give a short overview: the test names in plain English (no given/when/then, no `it()` syntax), plus one line of cases being skipped. No overview for one or two tests.
+3. Each test must catch a failure no other test catches. With a spec, say if an acceptance criterion has no test. Where the project already logs, a failure test may check the log.
+4. Present the tests **one at a time** for approval, numbered ("2 of 5"), name only, with nothing between approvals. Use your question tool when you have one, with **Approve**, **Explain or refine**, **Drop**; otherwise ask in plain text. "Explain or refine" with no text: give the setup, what is checked, and which failure it catches. With text: answer or rework. Either way, ask about the same test again. A skipped or empty answer is not approval.
+5. Track approved tests as a checklist (your task list, when you have one) and check each off when it passes.
+
+## Building
+
+After the last approval, build in a new session. Small changes (one or two tests in a small area) stay in this one.
+
+- The brief holds the spec path, the boundary, the approved tests, these build rules, and whether narrate is on. No planning chat.
+- Same checkout; the planning session does not edit while the build runs.
+- Start it with the app's session start when there is one. Otherwise save the brief beside the spec and give the command, e.g. `claude --model <m> --effort <e> "$(cat <brief>)"`; for tools without that, a new chat with the brief pasted in. When the app can't report back, the build writes a short result file beside the brief.
+- Suggest a model and effort, with a one-line reason drawn from the ticket or spec and the change; the user confirms. Default: standard model, medium effort. Unfamiliar, cross-cutting, auth, money, migrations, concurrency, or stuck twice: strongest model, high effort. Where there is no effort setting, suggest the model only.
+- One test at a time, even when several are approved: see it fail, implement, see it pass. Report the test name, files changed, and surprises, then pause. "Build the rest" runs through.
+- Always stop for a wrong spec, a needed decision, or scope growing well past what was expected.
+- Test behavior, not internals. Expected values don't repeat the code's logic. Mock only external things.
 
 ## Type safety
 

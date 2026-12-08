@@ -3,8 +3,9 @@ name: diagnose
 description: >-
   Disciplined loop for hard bugs and performance regressions: build a check
   that reproduces the bug, shrink it, test ranked hypotheses, then fix with a
-  regression test. Use when the user says "diagnose" or "debug this", or
-  reports something broken, throwing, failing, or slow.
+  regression test. Use when the user says "diagnose" or "debug this", or when
+  a trace could not pin the cause. A newly reported bug starts with the trace
+  skill instead.
 ---
 
 # Diagnose
@@ -17,11 +18,17 @@ one only with a stated reason.
 `<REDACTED>`, keep credentials in environment variables, and quote only the
 lines that matter.
 
+## Start from the trace
+
+If this session or a handoff note has a trace, reuse its symptom, reproduction
+steps, break point or likely steps, and unconfirmed items instead of
+rediscovering them. Treat its *inferred* steps as unproven. Without a trace, carry on from phase 1.
+
 ## 1. Build a check that goes red on this bug
 
-This is most of the work. Before reading code to form a theory, get **one
-command** that drives the real code path and fails on the user's exact
-symptom. Try, roughly in order: a failing test, a `curl` against the dev
+This is most of the work. Before settling on a theory, even one a trace
+suggested, get **one command** that drives the real code path and fails on the
+user's exact symptom. Try, roughly in order: a failing test, a `curl` against the dev
 server, a CLI run diffed against known-good output, a headless browser
 script, replaying a captured request or log, a small harness around the
 failing function, a loop over many random inputs, or `git bisect run` between
@@ -60,7 +67,7 @@ profiler, query plan), then narrow down.
 
 ## 5. Fix with a regression test
 
-1. State the regression scenario in plain language and get agreement, per the
+1. Name the regression test in plain English and get approval, per the
    tests-first rule.
 2. Turn the shrunken repro into a failing test where the bug actually
    happens. If no test location can reproduce the real pattern, say so; that

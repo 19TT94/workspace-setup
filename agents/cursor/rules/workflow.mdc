@@ -1,5 +1,5 @@
 ---
-description: Git, pull request, code review, opinions, communication, and change-explanation preferences for all projects
+description: Git, pull request, code review, finishing order, opinions, communication, and change-explanation preferences for all projects
 alwaysApply: true
 ---
 
@@ -10,7 +10,16 @@ alwaysApply: true
 
 ## Code review
 
-- When reviewing code — with a built-in reviewer or the `code-review` skill — also apply the project's review guides: `.cursor/review/*.md` whose `paths` match the changed files.
+- Apply `~/.config/agent-templates/REVIEW.md` to every review, and name it in the review brief.
+
+## Finishing
+
+In this order, with review, quiz, and PR driven from the first session:
+
+1. Checks, run in the build session: tests, types, acceptance criteria.
+2. Review (see Code review).
+3. Offer the `quizme` skill (optional) so the user can check their understanding.
+4. PR, only when the user asks.
 
 ## Opinions
 

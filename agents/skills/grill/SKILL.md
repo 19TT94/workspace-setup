@@ -2,11 +2,11 @@
 name: grill
 description: >-
   Interviews the user about a plan, feature, or design until both sides share
-  one understanding of it, before any tickets or code. Use when the user says
-  "grill me", wants to pressure-test an idea, or brings a request that is too
-  fuzzy to plan. Asks one question at a time with a recommended answer, settles
-  it through back-and-forth before moving on, and looks up facts instead of
-  asking about them.
+  one understanding of it, before any tickets or code, and saves that as a short
+  spec. Use when the user says "grill me", wants to pressure-test an idea, or
+  brings a request that is too fuzzy to plan. Asks one question at a time with a
+  recommended answer, settles it through back-and-forth before moving on, and
+  looks up facts instead of asking about them.
 ---
 
 # Grill
@@ -15,6 +15,9 @@ Adapted from Matt Pocock's `grill-me`, `grilling`, and `domain-modeling`
 skills (https://github.com/mattpocock/skills, MIT). The goal is a shared
 understanding of the plan, not code: nothing gets built or written during the
 interview.
+
+A request that is already clear and small skips the interview: say so, and go
+straight to the summary under Finish.
 
 ## Interview
 
@@ -62,16 +65,18 @@ next question.
 
 1. **Summarize** in a few lines: decisions made, open questions, and what is
    out of scope. Ask: "Is this our shared understanding?"
-2. **Offer what to keep.** Nothing is written by default; ask which of these
-   the user wants:
+2. **Save the spec** once the user confirms, following the global rules for
+   specs (where it goes, what it holds, publishing).
+3. **Offer what else to keep.** Only the spec is written by default; ask which
+   of these the user wants:
    - Durable, general preferences → `OPINIONS.md`, following the global
      rules for adding opinions.
    - Project decisions or terms → the project's existing docs (README,
      `docs/`, an existing decision-record folder). Propose a new decision
      record or glossary only for a hard-to-reverse, surprising trade-off, and
      only with agreement.
-3. **Point to the next step:** `feature-planning` for tickets, or test
-   scenarios if building starts now.
+4. **Offer the next step:** `tickets` (optional), or tests if building starts
+   now.
 
 ## Do not
 

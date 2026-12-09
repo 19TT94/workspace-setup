@@ -32,8 +32,9 @@ After the last approval, build in a new session. Small changes (one or two tests
 
 - The brief holds the spec path, the boundary, the approved tests, these build rules, and whether narrate is on. No planning chat.
 - Same checkout; the planning session does not edit while the build runs.
+- The build session owns the implementation and its checks, and asks the user directly when it needs a decision. The planning session sends nothing after the brief: messages between sessions may be held, not delivered.
 - Start it with the app's session start when there is one. Otherwise save the brief beside the spec and give the command, e.g. `claude --model <m> --effort <e> "$(cat <brief>)"`; for tools without that, a new chat with the brief pasted in. When the app can't report back, the build writes a short result file beside the brief.
-- Suggest a model and effort, with a one-line reason drawn from the ticket or spec and the change; the user confirms. Default: standard model, medium effort. Unfamiliar, cross-cutting, auth, money, migrations, concurrency, or stuck twice: strongest model, high effort. Where there is no effort setting, suggest the model only.
+- Suggest a model and effort, with a one-line reason drawn from the ticket or spec and the change; the user confirms. Default: standard model, medium effort. Unfamiliar, cross-cutting, auth, money, migrations, concurrency, or stuck twice: strongest model, high effort. Where there is no effort setting, suggest the model only. A running session can't change its own model or effort, so never ask for them inside it, and it starts working on its first turn, so the brief opens with "make no changes until the user says go". Start it with the confirmed model and effort passed, then call `get_session`; if the values differ, call `set_session_model` / `set_session_effort` and check again. Tell the user when the values match, or when a setter fails so they can fix it in the app. The user then sends "go" in the build session; the planning session never does.
 - One test at a time, even when several are approved: see it fail, implement, see it pass. Report the test name, files changed, and surprises, then pause. "Build the rest" runs through.
 - Always stop for a wrong spec, a needed decision, or scope growing well past what was expected.
 - Test behavior, not internals. Expected values don't repeat the code's logic. Mock only external things.
@@ -56,7 +57,7 @@ After the last approval, build in a new session. Small changes (one or two tests
 
 ## Finishing
 
-In this order, with review, quiz, and PR driven from the first session:
+In this order. Review, quiz, and PR return to the first session once the user hands the work back from the build session:
 
 1. Checks, run in the build session: tests, types, acceptance criteria.
 2. Review (see Code review).

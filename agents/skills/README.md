@@ -9,7 +9,7 @@ changes here apply everywhere.
 | `pr-prepare` | Draft a PR title/body from the repo or shared template, ask before creating, comment the PR; CLI/IDE copy handoff |
 | `grill` | Interview you about a plan until there's a shared understanding, then save it as a short spec |
 | `trace` | First step for existing code: explain the path of a bug, fix, or feature, one line per step, before tests |
-| `quizme` | Quiz you on a finished implementation, one question at a time, so you understand it before review |
+| `quizme` | Quiz you on how a finished implementation was built, one concept at a time, until you understand it before review |
 | `narrate` | Opt-in (`/narrate`) build mode: leaves temporary `@@NARRATE` comments and a reading-path map as you build |
 | `diagnose` | When `trace` can't pin the cause, or by name: reproduce with a failing check, rank hypotheses, fix with a regression test |
 | `handoff` | Compress a session into a short note and stash it (`pstash`) for another agent to continue |

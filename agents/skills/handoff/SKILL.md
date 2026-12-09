@@ -63,3 +63,10 @@ Do this unless the user asks for something else.
    Never write it into the repo.
 3. Tell the user where it went and how to resume (`pstash pop` or paste, into
    the next agent).
+
+## After the handoff
+
+The session that receives the note owns the work from then on. It asks the user
+directly when it needs a decision, and the session that wrote the note sends no
+follow-up messages: messages between sessions may be held, not delivered. Put
+anything the next session will need in the note.

@@ -71,9 +71,12 @@ new question until the answer is generally right or the user asks to move on.
 3. **Moves on ("next", "skip"):** give the answer in a sentence or two with
    `file:line` and record it as an unsynced gap for the summary. A skipped
    question is never counted as understood.
-4. **Flag findings.** When an answer shows a gap between what the user intended
-   and what the code does (the goal is X, but existing installs keep Y), report
-   it as a finding, not just a miss. Note it for the summary; don't fix it.
+4. **Flag findings, without leaking.** When an answer shows a gap between what
+   the user intended and what the code does (the goal is X, but existing
+   installs keep Y), it is a finding, not just a miss. Keep it to yourself while
+   the question is open: stating it mid-retry would reveal what the code does,
+   which is the answer being withheld. Once the question is settled or skipped,
+   say it then, note it for the summary, and don't fix it.
 5. **Pick the next question from what the answer just changed.** A weak spot
    gets another angle before a new concept; if the user is struggling, add an
    easier lead-in concept beneath the one they missed.

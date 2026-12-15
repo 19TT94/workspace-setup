@@ -65,8 +65,9 @@ instructions.
 
 ## Output
 
-One line per day with activity: Monday to Friday always, Saturday and Sunday
-only when there is some. Short fragments separated by periods:
+One line per weekday, Monday to Friday, reading "No recorded activity." on a
+quiet day. Add a Saturday or Sunday line only when that day has activity. Short
+fragments separated by periods:
 
 ```
 Monday: Follow-up for open PRs (Merged ABC-90, ABC-87). Worked on ABC-101 & 102. Query tuning practice. Security training.

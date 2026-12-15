@@ -22,7 +22,7 @@ def run_sessions(rows):
         with open(os.path.join(project, SESSION_FILE), 'w') as handle:
             handle.write('\n'.join(json.dumps(row) for row in rows) + '\n')
         result = subprocess.run([sys.executable, SCRIPT, '2026-12-07', '2026-12-13'],
-                                env={**os.environ, 'HOME': home}, capture_output=True, text=True, check=True)
+                                env={**os.environ, 'HOME': home, 'USERPROFILE': home}, capture_output=True, text=True, check=True)
         return result.stdout
 
 
@@ -47,10 +47,10 @@ class SessionsTest(unittest.TestCase):
 
     def test_prompt_replayed_in_a_resumed_session_is_counted_once(self):
         original = user('add the export button', uuid='u-1')
-        replay = {**original, 'timestamp': '2026-12-11T09:00:00.000Z'}
+        replay = {**original, 'timestamp': '2026-12-12T15:00:00.000Z'}
         out = run_sessions([original, replay])
         self.assertIn('prompts: 1', out)
-        self.assertNotIn('Friday', out)
+        self.assertEqual(out.count('## '), 1)
 
     def test_custom_title_wins_over_a_later_ai_title(self):
         out = run_sessions([
@@ -71,6 +71,14 @@ class SessionsTest(unittest.TestCase):
 
     def test_common_tokens_are_not_reported_as_tickets(self):
         out = run_sessions([user('hash with SHA-256, parse ISO-8601 dates, decode UTF-16')])
+        self.assertIn('tickets: none', out)
+
+    def test_version_fragment_in_branch_name_is_not_reported_as_a_ticket(self):
+        out = run_sessions([user('bump the runtime', gitBranch='feature/upgrade-node-18')])
+        self.assertIn('tickets: none', out)
+
+    def test_one_digit_tokens_are_not_reported_as_tickets(self):
+        out = run_sessions([user('compare HTTP-2 with PEP-8 and convert to UTC-5')])
         self.assertIn('tickets: none', out)
 
 

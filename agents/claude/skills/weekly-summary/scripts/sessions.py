@@ -9,8 +9,8 @@ import re
 import sys
 
 TICKET = re.compile(r'\b[A-Z][A-Z0-9]{1,9}-\d{1,6}\b')
-BRANCH_TICKET = re.compile(TICKET.pattern, re.I)
-NOT_TICKETS = {'SHA', 'ISO', 'UTF', 'RFC', 'AES', 'RSA', 'TLS', 'SSL', 'GPT', 'CVE'}
+BRANCH_TICKET = re.compile(r'(?<![^/\s])' + TICKET.pattern, re.I)
+NOT_TICKETS = {'SHA', 'ISO', 'UTF', 'RFC', 'AES', 'RSA', 'TLS', 'SSL', 'GPT', 'CVE', 'HTTP', 'PEP', 'UTC'}
 
 
 def find_tickets(pattern, text):

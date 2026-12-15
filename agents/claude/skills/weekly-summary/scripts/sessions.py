@@ -8,14 +8,22 @@ import os
 import re
 import sys
 
-TICKET = re.compile(r'\b[A-Z][A-Z0-9]{1,9}-\d{2,6}\b')
+TICKET = re.compile(r'\b[A-Z][A-Z0-9]{1,9}-\d{1,6}\b')
+BRANCH_TICKET = re.compile(TICKET.pattern, re.I)
+NOT_TICKETS = {'SHA', 'ISO', 'UTF', 'RFC', 'AES', 'RSA', 'TLS', 'SSL', 'GPT', 'CVE'}
+
+
+def find_tickets(pattern, text):
+    keys = (key.upper() for key in pattern.findall(text))
+    return {key for key in keys if key.split('-')[0] not in NOT_TICKETS}
+REMINDER = re.compile(r'<system-reminder>.*?</system-reminder>', re.S)
 PASTED = re.compile(r'<pasted_content.*?</pasted_content[^>]*>', re.S)
 
 
 def text_of(content):
     if isinstance(content, list):
         content = ' '.join(c.get('text', '') for c in content if c.get('type') == 'text')
-    content = (content or '').strip()
+    content = REMINDER.sub('', content or '').strip()
     if content.startswith('[Request interrupted'):
         return ''
     stripped = PASTED.sub('', content).strip()
@@ -26,20 +34,26 @@ def main(start, end):
     days = collections.defaultdict(dict)
     pattern = os.path.expanduser('~/.claude/projects/*/*.jsonl')
     for path in glob.glob(pattern):
-        title = None
+        custom_title = ai_title = None
         seen = {}
+        replayed = set()
         with open(path, errors='ignore') as handle:
             for line in handle:
                 try:
                     row = json.loads(line)
                 except ValueError:
                     continue
-                title = row.get('customTitle') or row.get('aiTitle') or title
-                if row.get('type') != 'user' or row.get('isMeta') or row.get('isSidechain'):
+                custom_title = row.get('customTitle') or custom_title
+                ai_title = row.get('aiTitle') or ai_title
+                if row.get('type') != 'user' or row.get('isMeta') or row.get('isSidechain') or row.get('isCompactSummary'):
                     continue
                 text = text_of(row.get('message', {}).get('content'))
                 if not text or text.startswith('<') or not row.get('timestamp'):
                     continue
+                key = row.get('uuid') or text
+                if key in replayed:
+                    continue
+                replayed.add(key)
                 stamp = datetime.datetime.fromisoformat(row['timestamp'].replace('Z', '+00:00'))
                 day = stamp.astimezone().date().isoformat()
                 if not start <= day <= end:
@@ -47,11 +61,13 @@ def main(start, end):
                 info = seen.setdefault(day, {'folders': set(), 'branches': set(), 'tickets': set(), 'prompts': []})
                 info['folders'].add(os.path.basename(row.get('cwd') or ''))
                 info['branches'].add(row.get('gitBranch') or '')
-                info['tickets'].update(TICKET.findall(text))
+                info['tickets'].update(find_tickets(TICKET, text))
                 info['prompts'].append(' '.join(text.split())[:160])
         for day, info in seen.items():
+            title = custom_title or ai_title
             info['title'] = title
-            info['tickets'].update(TICKET.findall(' '.join([title or '', *info['branches']])))
+            info['tickets'].update(find_tickets(TICKET, title or ''))
+            info['tickets'].update(find_tickets(BRANCH_TICKET, ' '.join(info['branches'])))
             days[day][os.path.basename(path)[:8]] = info
 
     for day in sorted(days):

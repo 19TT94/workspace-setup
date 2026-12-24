@@ -76,7 +76,11 @@ A feature or planned change also gets:
 
 Offer the next step, and let the user choose:
 
-- **Tests** (the default): follow the global tests-first rules. For a
+- **Tests** (the default): follow the global tests-first rules. The trace's
+  file and line references are the starting point for the build brief's files
+  to change, and its "Also uses this code" list names callers to keep working
+  (the don't-touch or regression list). Confirm both, and correct them if the
+  build's scope differs. For a
   bug, carry the reproduction steps over; the break point becomes the first
   test. Cover the new behavior, plus real and untested risk to existing
   behavior.

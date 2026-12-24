@@ -11,14 +11,15 @@ alwaysApply: true
 ## Code review
 
 - Apply `~/.config/agent-templates/REVIEW.md` to every review, and name it in the review brief.
+- Review runs on a capable model: a cheaper builder's mistakes are subtle, and review is where they are caught.
 
 ## Finishing
 
-In this order, with review, quiz, and PR driven from the first session:
+In this order. Review, quiz, and PR run in the first session once the build reports back (or, for a session build, once the user hands the work back):
 
-1. Checks, run in the build session: tests, types, acceptance criteria.
+1. Checks, run by the builder: tests, types, acceptance criteria.
 2. Review (see Code review).
-3. Offer the `quizme` skill (optional) so the user can check their understanding.
+3. Offer the `quizme` skill (optional) so the user can check their understanding. `quizme` and `narrate` also run on a capable model.
 4. PR, only when the user asks.
 
 ## Opinions

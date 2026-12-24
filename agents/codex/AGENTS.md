@@ -28,14 +28,20 @@ Use TDD when the work warrants it (new behavior, bug fixes, logic changes; not d
 
 ## Building
 
-After the last approval, build in a new session. Small changes (one or two tests in a small area) stay in this one.
+After the last approval, build in a fresh context: a fresh subagent where the tool can set its model and effort, otherwise a new session. A fork is allowed only when the model and effort chosen below already equal the coordinator's, since a fork ignores overrides and nothing may be lost; the user confirms it. Use a new session, on a capable model, when narrate is on (it needs a pause after each test and room for the user to interject), and for high-risk or long builds the user wants to watch and steer. Small changes (one or two tests in a small area) stay in this one.
 
-- The brief holds the spec path, the boundary, the approved tests, these build rules, and whether narrate is on. No planning chat.
+- The brief is the builder's only context; a fork also sees this conversation, but anything outside the brief is out of scope. It says: you are the builder, so implement directly and don't start agents, ask about models, or wait for "go"; the spec path; whether narrate is on; the build rules a builder needs (test behavior not internals, mock only external things); and:
+  1. the files to change
+  2. the approved test names and the boundary
+  3. the existing interfaces to reuse
+  4. a "don't touch" list
+  5. the stop conditions
+  Output from `trace` is the starting point for 1; confirm it, put the callers it lists on the don't-touch or regression list, and pick the interfaces to reuse (3) yourself. If any item is missing, fix the brief before choosing a model; never raise the model to compensate. No planning chat.
 - Same checkout; the planning session does not edit while the build runs.
-- Start it with the app's session start when there is one. Otherwise save the brief beside the spec and give the command, e.g. `claude --model <m> --effort <e> "$(cat <brief>)"`; for tools without that, a new chat with the brief pasted in. When the app can't report back, the build writes a short result file beside the brief.
-- Suggest a model and effort, with a one-line reason drawn from the ticket or spec and the change; the user confirms. Default: standard model, medium effort. Unfamiliar, cross-cutting, auth, money, migrations, concurrency, or stuck twice: strongest model, high effort. Where there is no effort setting, suggest the model only. A running session can't change its own model or effort, so never ask for them inside it, and it starts working on its first turn, so the brief opens with "make no changes until the user says go". Start it with the confirmed model and effort set (the tool's settings, or the `--model` / `--effort` flags) and check the session shows them; if it doesn't, tell the user so they can fix it. The user then sends "go" in the build session; the planning session never does.
-- One test at a time, even when several are approved: see it fail, implement, see it pass. Report the test name, files changed, and surprises, then pause. "Build the rest" runs through.
-- Always stop for a wrong spec, a needed decision, or scope growing well past what was expected.
+- Choose the model after the brief is complete. Normal work: standard model, medium effort. Unfamiliar, cross-cutting, auth, money, migrations, or concurrency: strongest model, high effort. Give a one-line reason drawn from the ticket or spec and the change; the user confirms. Where there is no effort setting, choose the model only.
+- Subagent build: pass the confirmed model and effort on the call (a fork passes none). The builder runs every approved test in one run, one at a time: see it fail, implement, see it pass. A test that passes on its first run is reported as a regression guard and does not stop the run. It returns one report: test names, files changed, surprises. The brief asks it to open with its own model ID, and to return `stopped: <reason>` for a wrong spec, a needed decision, or scope growing well past what was expected, since it cannot ask the user. Start the relay to the user with the model and effort requested and the model the builder reports, and flag a mismatch before summarizing the build.
+- Stuck twice: decide the cause. An unclear brief means fix the brief and restart. Harder than expected means restart as a fresh subagent one model tier up. For a session build, the user moves the work.
+- Session build (the exception): the build session owns the implementation and its checks, and asks the user directly when it needs a decision. The planning session sends nothing after the brief: messages between sessions may be held, not delivered. Start it with the app's session start when there is one. Otherwise save the brief beside the spec and give the command, e.g. `claude --model <m> --effort <e> "$(cat <brief>)"`; for tools without that, a new chat with the brief pasted in. When the app can't report back, the build writes a short result file beside the brief. A running session can't change its own model or effort, so never ask for them inside it, and it starts working on its first turn, so the brief opens with "make no changes until the user says go". Start it with the confirmed model and effort set (the tool's settings, or the `--model` / `--effort` flags) and check the session shows them; if it doesn't, tell the user so they can fix it. The user then sends "go" in the build session; the planning session never does. It pauses after each test with the test name, files changed, and surprises; "build the rest" runs through.
 - Test behavior, not internals. Expected values don't repeat the code's logic. Mock only external things.
 
 ## Type safety
@@ -53,14 +59,15 @@ After the last approval, build in a new session. Small changes (one or two tests
 ## Code review
 
 - Apply `~/.config/agent-templates/REVIEW.md` to every review, and name it in the review brief.
+- Review runs on a capable model: a cheaper builder's mistakes are subtle, and review is where they are caught.
 
 ## Finishing
 
-In this order, with review, quiz, and PR driven from the first session:
+In this order. Review, quiz, and PR run in the first session once the build reports back (or, for a session build, once the user hands the work back):
 
-1. Checks, run in the build session: tests, types, acceptance criteria.
+1. Checks, run by the builder: tests, types, acceptance criteria.
 2. Review (see Code review).
-3. Offer the `quizme` skill (optional) so the user can check their understanding.
+3. Offer the `quizme` skill (optional) so the user can check their understanding. `quizme` and `narrate` also run on a capable model.
 4. PR, only when the user asks.
 
 ## Opinions

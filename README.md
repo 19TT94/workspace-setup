@@ -240,7 +240,7 @@ Customize the files under `agents/` before running the installer to change what 
 
 `tickets` replaces the earlier `feature-planning` skill. Neither install nor sync deletes the old `skills/feature-planning/` folders: move any changes you made to its `reference.md` into `skills/tickets/reference.md`, then delete them.
 
-The agent flow also installs a **guard**: agents run without asking (Claude in auto mode, where a classifier reviews each action), except production writes and destructive commands (AWS writes, Terraform, migrations, remote `psql`, Supabase/Netlify deploys, pushes to deploy branches, `rm -rf`, …), which ask first. It is merged into your existing `~/.claude/settings.json`, `~/.codex/config.toml`, and `~/.cursor/cli-config.json` rather than replacing them; see `agents/cursor/README.md` for the Cursor IDE step.
+The agent flow also installs a **guard**: agents run without asking (Claude in auto mode, where a classifier reviews each action), except production writes and destructive commands (AWS writes, Terraform, migrations, remote `psql`, Supabase/Netlify deploys, pushes to deploy branches, `rm -rf`, …), which ask first. Claude also gets a deny list: it cannot read `.env*`, `secrets/`, `~/.aws`, `~/.ssh`, or run `curl`/`wget`. It is merged into your existing `~/.claude/settings.json`, `~/.codex/config.toml`, and `~/.cursor/cli-config.json` rather than replacing them; see `agents/cursor/README.md` for the Cursor IDE step.
 
 ## Devtools
 

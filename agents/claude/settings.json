@@ -1,6 +1,15 @@
 {
   "permissions": {
     "defaultMode": "auto",
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(secrets/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ],
     "ask": [
       "Bash(aws * create-*)",
       "Bash(aws * delete-*)",

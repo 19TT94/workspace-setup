@@ -39,7 +39,7 @@ PRs, commits, diffs, OPINIONS.md). Link the spec; don't restate it.
 - <the exact next step first>
 
 ## Build brief
-- <for build work: files to change; approved test names and boundary; existing interfaces to reuse; don't-touch list; stop conditions. Otherwise "None">
+- <for build work: whether narrate is on; files to change; approved test names and boundary; existing interfaces to reuse; don't-touch list; stop conditions. Otherwise "None">
 
 ## Decisions
 - <decision> — <why> (only ones not already recorded elsewhere)

@@ -28,7 +28,7 @@ Use TDD when the work warrants it (new behavior, bug fixes, logic changes; not d
 
 ## Building
 
-After the last approval, build in a fresh context: a subagent where the tool can set its model and effort (never a fork, which ignores the overrides), otherwise a new session. Use a new session for high-risk or long builds the user wants to watch and steer. Small changes (one or two tests in a small area) stay in this one.
+After the last approval, build in a fresh context: a fresh subagent where the tool can set its model and effort, otherwise a new session. Suggest a fork only when the brief would mostly retell this conversation: a fork runs on the coordinator's model and effort, not the chosen ones, so say that, and the user confirms. Use a new session for high-risk or long builds the user wants to watch and steer. Small changes (one or two tests in a small area) stay in this one.
 
 - The brief is the builder's only context. It holds the spec path, whether narrate is on, these build rules, and:
   1. the files to change

@@ -424,6 +424,36 @@ async function installWeztermConfig() {
     );
 }
 
+async function installRexConfig() {
+    ensureDir(homePath('.config', 'rex'));
+    await copyFileWithPrompt(
+        path.join(REPO_ROOT, 'tools/rex-init.lua'),
+        homePath('.config', 'rex', 'init.lua'),
+        'rex init.lua'
+    );
+
+    const themePath = homePath('.config', 'rex', 'themes', 'cursor-dark');
+    ensureDir(path.dirname(themePath));
+    const themeInstalled = await copyFileWithPrompt(
+        path.join(REPO_ROOT, 'tools/rex-theme-cursor-dark'),
+        themePath,
+        'rex Cursor Dark theme'
+    );
+    if (!themeInstalled) {
+        return;
+    }
+
+    const rexActions = [
+        `client.theme.import path="${themePath}"`,
+        'client.setting.terminal.typography.font value=Monaco',
+        'client.setting.terminal.typography.size value=13'
+    ];
+    const applied = rexActions.every(action => shell.exec(`rex do ${action}`, { silent: true }).code === 0);
+    if (!applied && !isDryRun()) {
+        console.log('Rex theme and font were not applied. Open Rex, turn on Settings > General > Remote Control, then rerun.');
+    }
+}
+
 async function installLfConfig() {
     ensureDir(homePath('.config', 'lf'));
     await copyFileWithPrompt(
@@ -580,6 +610,10 @@ async function install_config() {
 
         if (item === 'wezterm config') {
             await installWeztermConfig();
+        }
+
+        if (item === 'rex config') {
+            await installRexConfig();
         }
 
         if (item === 'vscode settings') {

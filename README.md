@@ -167,6 +167,7 @@ Prompts let you pick which dotfiles to install. Existing files trigger an overwr
 | vscode settings     | `tools/vscode-settings.json` | VS Code `User/settings.json` (Cursor Dark via the "Anysphere Dark" port + Spline Sans Mono 14; installs `hkeric.theme-anysphere`) |
 | cursor settings     | `tools/cursor-settings.json` | Cursor `User/settings.json` (built-in "Cursor Dark"; Spline Sans Mono 14) |
 | wezterm (optional)  | `tools/wezterm.lua`       | `~/.config/wezterm/wezterm.lua`                       |
+| rex (optional)      | `tools/rex-init.lua`, `tools/rex-theme-cursor-dark` | `~/.config/rex/init.lua` (same tmux-style `Ctrl+b` bindings as wezterm/tmux) and `~/.config/rex/themes/cursor-dark`; also imports the theme and sets Monaco 13 in a running Rex (needs Settings > General > Remote Control) |
 
 ### Windows
 

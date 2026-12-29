@@ -68,6 +68,8 @@ The goal is for a new machine built from this repo to get the latest working env
 | `tools/starship.toml` | `~/.config/starship.toml` |
 | `tools/tmux.conf` | `~/.tmux.conf` |
 | `tools/wezterm.lua` | `~/.config/wezterm/wezterm.lua` |
+| `tools/rex-init.lua` | `~/.config/rex/init.lua` (macOS) |
+| `tools/rex-theme-cursor-dark` | `~/.config/rex/themes/cursor-dark` (macOS) |
 | `tools/lfrc` | `~/.config/lf/lfrc` |
 | `tools/vimrc` | `~/.vimrc` |
 | `tools/nvim/init.lua` | `~/.config/nvim/init.lua` |

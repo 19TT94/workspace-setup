@@ -97,7 +97,8 @@ function getConfigChoices() {
         { name: 'neovim config', value: 'neovim config', checked: true },
         { name: 'vscode settings', value: 'vscode settings', checked: true },
         { name: 'cursor settings', value: 'cursor settings', checked: true },
-        { name: 'wezterm config (optional)', value: 'wezterm config', checked: false }
+        { name: 'wezterm config (optional)', value: 'wezterm config', checked: false },
+        { name: 'rex config (optional)', value: 'rex config', checked: false }
     ];
 }
 

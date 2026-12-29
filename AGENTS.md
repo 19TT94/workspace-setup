@@ -60,6 +60,8 @@ Shared templates in `agents/templates/` install once to `~/.config/agent-templat
 | `tools/starship.toml` | `~/.config/starship.toml` |
 | `tools/tmux.conf` | `~/.tmux.conf` |
 | `tools/wezterm.lua` | `~/.config/wezterm/wezterm.lua` |
+| `tools/rex-init.lua` | `~/.config/rex/init.lua` (macOS) |
+| `tools/rex-theme-cursor-dark` | `~/.config/rex/themes/cursor-dark` (macOS) |
 | `tools/lfrc` | `~/.config/lf/lfrc` |
 | `tools/vimrc` | `~/.vimrc` |
 | `tools/nvim/init.lua` | `~/.config/nvim/init.lua` (macOS) / `%LOCALAPPDATA%\nvim\init.lua` (Windows) |

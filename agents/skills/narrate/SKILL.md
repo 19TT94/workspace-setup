@@ -103,7 +103,7 @@ One row per step:
 
 ## Cleanup (before the review)
 
-Markers come out before the review session starts, once the developer says
+Markers come out before the review starts, once the developer says
 clean.
 
 1. Remove every `@@NARRATE[...]` through `@@/NARRATE[...]` block (inclusive)

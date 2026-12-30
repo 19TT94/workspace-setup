@@ -15,12 +15,12 @@ Three layers, all of them:
 
 ## Fresh context
 
-- Review in its own session, given the spec, the diff, and the project rules,
+- Review in a fresh subagent, given the spec, the diff, and the project rules,
   not the builder's reasoning. Very small changes may be reviewed in place.
 - Suggest a model and effort from the ticket and the actual diff, never below
-  what the build used; the user confirms. Start the review session with it
-  and a hold-until-"go" brief, as the build rules describe; it can't be changed
-  from inside.
+  what the build used; the user confirms. Pass them to the subagent.
+- Start a separate review session only when the user asks for one, with a
+  hold-until-"go" brief, as the build rules describe.
 
 | Change | Model, effort |
 | --- | --- |
@@ -35,13 +35,14 @@ that would still pass on wrong code.
 
 ## Presenting findings
 
-One summary, not a walkthrough. The user takes it back to the coordinating
-session to decide what happens next.
+One summary, not a walkthrough. The coordinating session relays it, and the
+user decides what happens next.
 
 - One line per finding, most serious first: severity, file, and the fix. Nits
   are marked as nits and go last.
-- End with a recommendation: continue in the build session or start a new one,
-  and why (how many findings are real work, how small, how many files).
+- End with a recommendation: fix in the coordinating session or give the fixes
+  to a fresh subagent, and why (how many findings are real work, how small, how
+  many files).
 - A built-in reviewer's output is condensed to this form after it finishes.
 
 ## No edits, no posting

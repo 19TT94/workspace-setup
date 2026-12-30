@@ -70,6 +70,10 @@ In this order. Review, quiz, and PR run in the first session once the build repo
 3. Offer the `quizme` skill (optional) so the user can check their understanding. `quizme` and `narrate` also run on a capable model.
 4. PR, only when the user asks.
 
+## Autopilot
+
+- When the user invokes `/autopilot`, that skill replaces the one-at-a-time test approval, the model confirmation and the same-checkout build with one up-front approval. Every other rule still applies. Never start it on your own.
+
 ## Opinions
 
 - For judgment calls (design, trade-offs, dependencies, scope, error handling), read `~/.config/agent-templates/OPINIONS.md` and follow it unless the project or the user says otherwise.
